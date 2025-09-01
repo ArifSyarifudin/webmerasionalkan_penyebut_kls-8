@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematika Kelas 8 - Mersasionalkan Penyebut</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a3d62, #1e5799, #0a3d62);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .school-header {
+            color: #0a3d62;
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #0a3d62;
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            color: #1e5799;
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .creator {
+            color: #0a3d62;
+            font-size: 0.7rem;
+            font-weight: bold;
+            font-style: italic;
+        }
+        
+        nav {
+            background: rgba(10, 61, 98, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 5px 10px;
+        }
+        
+        nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            background: rgba(30, 87, 153, 0.7);
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        nav a:hover, nav a.active {
+            background: #1e5799;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .content-section {
+            background: rgba(255, 255, 255, 0.92);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: #0a3d62;
+            border-bottom: 3px solid #1e5799;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            color: #1e5799;
+            margin: 20px 0 10px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .example {
+            background: #e3f2fd;
+            padding: 15px;
+            border-left: 4px solid #0a3d62;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .example h4 {
+            color: #0a3d62;
+            margin-bottom: 10px;
+        }
+        
+        .question {
+            background: #e1f5fe;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #1e5799;
+        }
+        
+        .question h4 {
+            color: #0a3d62;
+            margin-bottom: 10px;
+        }
+        
+        .options {
+            margin-left: 20px;
+        }
+        
+        .options label {
+            display: block;
+            margin: 8px 0;
+        }
+        
+        .answer-key {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        button {
+            background: #0a3d62;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+            margin: 5px 0;
+        }
+        
+        button:hover {
+            background: #072d4a;
+        }
+        
+        .password-container {
+            margin-top: 10px;
+        }
+        
+        .password-input {
+            padding: 8px;
+            border: 1px solid #1e5799;
+            border-radius: 3px;
+            margin-right: 10px;
+            width: 150px;
+        }
+        
+        .math {
+            font-family: 'Cambria Math', serif;
+            font-size: 1.2rem;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        
+        /* Fraction styling */
+        .frac {
+            display: inline-block;
+            vertical-align: middle;
+            text-align: center;
+            margin: 0 2px;
+        }
+        
+        .frac > span {
+            display: block;
+            padding: 0.1em;
+        }
+        
+        .frac span:first-child {
+            border-bottom: 1px solid #000;
+        }
+        
+        .explanation {
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 3px solid #ffc107;
+        }
+        
+        .explanation h5 {
+            color: #0a3d62;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 5px 0;
+                width: 100%;
+            }
+            
+            nav a {
+                text-align: center;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .school-header {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <p class="school-header">SMP NEGERI 247 JAKARTA</p>
+            <h1>Matematika Kelas 8</h1>
+            <p class="subtitle">Mersasionalkan Penyebut</p>
+            <p class="creator">created.by@arifsyarifudinsmp247</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link active" data-target="home">Home</a></li>
+                <li><a href="#" class="nav-link" data-target="materi">Materi</a></li>
+                <li><a href="#" class="nav-link" data-target="penggunaan">Penggunaan Konsep</a></li>
+                <li><a href="#" class="nav-link" data-target="latihan">Latihan Soal</a></li>
+                <li><a href="#" class="nav-link" data-target="tugas">Tugas Mandiri</a></li>
+                <li><a href="#" class="nav-link" data-target="asesmen">Asesmen Formatif</a></li>
+            </ul>
+        </nav>
+        
+        <!-- Home Section -->
+        <section id="home" class="content-section active">
+            <h2>Selamat Datang di Materi Matematika Kelas 8</h2>
+            <p>Selamat datang di website pembelajaran matematika kelas 8 tentang mersasionalkan penyebut. Website ini dirancang untuk membantu kamu memahami konsep bilangan rasional dan irasional, serta cara mersasionalkan penyebut dalam bentuk akar.</p>
+            
+            <h3>Tujuan Pembelajaran</h3>
+            <p>Setelah mempelajari materi ini, kamu diharapkan dapat:</p>
+            <ul>
+                <li>Memahami konsep bilangan rasional dan bilangan irasional</li>
+                <li>Menjelaskan cara mersasionalkan penyebut</li>
+                <li>Menerapkan konsep mersasionalkan penyebut dalam menyelesaikan masalah sehari-hari</li>
+                <li>Menyelesaikan soal-soal terkait mersasionalkan penyebut</li>
+            </ul>
+            
+            <h3>Struktur Website</h3>
+            <p>Website ini terdiri dari beberapa bagian:</p>
+            <ul>
+                <li><strong>Materi</strong>: Penjelasan konsep bilangan rasional/irasional dan cara mersasionalkan penyebut</li>
+                <li><strong>Penggunaan Konsep</strong>: Penerapan konsep dalam kehidupan sehari-hari</li>
+                <li><strong>Latihan Soal</strong>: Soal latihan untuk menguji pemahaman</li>
+                <li><strong>Tugas Mandiri</strong>: Tugas untuk dikerjakan secara mandiri</li>
+                <li><strong>Asesmen Formatif</strong>: Evaluasi akhir untuk mengukur pencapaian kompetensi</li>
+            </ul>
+        </section>
+        
+        <!-- Materi Section -->
+        <section id="materi" class="content-section">
+            <h2>Materi</h2>
+            
+            <h3>Konsep Mengenal Bilangan Rasional dan Bilangan Irasional</h3>
+            <p><strong>Bilangan Rasional</strong> adalah bilangan yang dapat dinyatakan dalam bentuk <span class="math"><span class="frac"><span>a</span><span>b</span></span></span> dengan <span class="math">a</span> dan <span class="math">b</span> bilangan bulat dan <span class="math">b ≠ 0</span>. Contoh: <span class="math"><span class="frac"><span>1</span><span>2</span></span>, -3, 0.75, 0.333...</span></p>
+            <p><strong>Bilangan Irasional</strong> adalah bilangan yang tidak dapat dinyatakan dalam bentuk <span class="math"><span class="frac"><span>a</span><span>b</span></span></span>. Contoh: <span class="math">√2, π, e</span></p>
+            
+            <h3>Konsep Merasionalkan Penyebut</h3>
+            <p>Merasionalkan penyebut adalah proses mengubah bentuk pecahan dengan penyebut berbentuk akar menjadi bentuk pecahan dengan penyebut rasional (tidak mengandung akar).</p>
+            
+            <div class="explanation">
+                <h5>Mengapa Perlu Merasionalkan Penyebut?</h5>
+                <p>Penyebut dalam bentuk akar membuat perhitungan menjadi sulit dan tidak standar. Dengan merasionalkan penyebut, kita mendapatkan bentuk yang lebih sederhana dan mudah dihitung. Selain itu, bentuk rasional lebih mudah untuk dibandingkan dan digunakan dalam perhitungan selanjutnya.</p>
+            </div>
+            
+            <h3>Contoh Merasionalkan Penyebut:</h3>
+            
+            <div class="example">
+                <h4>Contoh 1:</h4>
+                <p>Rasionalkan penyebut dari <span class="math"><span class="frac"><span>1</span><span>√2</span></span></span></p>
+                <p><strong>Penyelesaian:</strong></p>
+                <p class="math"><span class="frac"><span>1</span><span>√2</span></span> × <span class="frac"><span>√2</span><span>√2</span></span> = <span class="frac"><span>√2</span><span>2</span></span></p>
+                
+                <div class="explanation">
+                    <h5>Penjelasan Detail:</h5>
+                    <p>Untuk merasionalkan penyebut berbentuk <span class="math">√a</span>, kita kalikan pecahan dengan <span class="math"><span class="frac"><span>√a</span><span>√a</span></span></span> (yang sama dengan 1). Ini dilakukan karena:</p>
+                    <p class="math">√a × √a = a</span> (bilangan rasional)</p>
+                    <p>Jadi, penyebut <span class="math">√2</span> dikalikan dengan <span class="math">√2</span> menghasilkan <span class="math">2</span> (bilangan rasional).</p>
+                </div>
+            </div>
+            
+            <div class="example">
+                <h4>Contoh 2:</h4>
+                <p>Rasionalkan penyebut dari <span class="math"><span class="frac"><span>3</span><span>√5</span></span></span></p>
+                <p><strong>Penyelesaian:</strong></p>
+                <p class="math"><span class="frac"><span>3</span><span>√5</span></span> × <span class="frac"><span>√5</span><span>√5</span></span> = <span class="frac"><span>3√5</span><span>5</span></span></p>
+                
+                <div class="explanation">
+                    <h5>Penjelasan Detail:</h5>
+                    <p>Sama seperti contoh sebelumnya, kita kalikan dengan bentuk sekawan dari penyebut. Karena penyebut adalah <span class="math">√5</span>, maka bentuk sekawannya juga <span class="math">√5</span>.</p>
+                    <p class="math">√5 × √5 = 5</span> (bilangan rasional)</p>
+                    <p>Sehingga penyebut yang awalnya irasional menjadi rasional.</p>
+                </div>
+            </div>
+            
+            <div class="example">
+                <h4>Contoh 3:</h4>
+                <p>Rasionalkan penyebut dari <span class="math"><span class="frac"><span>2</span><span>√3 + 1</span></span></span></p>
+                <p><strong>Penyelesaian:</strong></p>
+                <p class="math"><span class="frac"><span>2</span><span>√3 + 1</span></span> × <span class="frac"><span>√3 - 1</span><span>√3 - 1</span></span> = <span class="frac"><span>2(√3 - 1)</span><span>(√3)² - 1²</span></span> = <span class="frac"><span>2(√3 - 1)</span><span>3 - 1</span></span> = <span class="frac"><span>2(√3 - 1)</span><span>2</span></span> = √3 - 1</p>
+                
+                <div class="explanation">
+                    <h5>Penjelasan Detail:</h5>
+                    <p>Untuk penyebut berbentuk <span class="math">√a + b</span>, bentuk sekawannya adalah <span class="math">√a - b</span>. Ini menggunakan prinsip:</p>
+                    <p class="math">(x + y)(x - y) = x² - y²</span></p>
+                    <p>Dengan mengalikan penyebut dengan bentuk sekawannya:</p>
+                    <p class="math">(√3 + 1)(√3 - 1) = (√3)² - 1² = 3 - 1 = 2</span></p>
+                    <p>Hasilnya adalah bilangan rasional (2), sehingga penyebut telah dirasionalkan.</p>
+                </div>
+            </div>
+            
+            <div class="example">
+                <h4>Contoh 4:</h4>
+                <p>Rasionalkan penyebut dari <span class="math"><span class="frac"><span>5</span><span>√7 - √2</span></span></span></p>
+                <p><strong>Penyelesaian:</strong></p>
+                <p class="math"><span class="frac"><span>5</span><span>√7 - √2</span></span> × <span class="frac"><span>√7 + √2</span><span>√7 + √2</span></span> = <span class="frac"><span>5(√7 + √2)</span><span>(√7)² - (√2)²</span></span> = <span class="frac"><span>5(√7 + √2)</span><span>7 - 2</span></span> = <span class="frac"><span>5(√7 + √2)</span><span>5</span></span> = √7 + √2</p>
+                
+                <div class="explanation">
+                    <h5>Penjelasan Detail:</h5>
+                    <p>Untuk penyebut berbentuk <span class="math">√a - √b</span>, bentuk sekawannya adalah <span class="math">√a + √b</span>. Kita gunakan kembali rumus:</p>
+                    <p class="math">(√a - √b)(√a + √b) = (√a)² - (√b)² = a - b</span></p>
+                    <p>Dengan mengalikan penyebut dengan bentuk sekawannya:</p>
+                    <p class="math">(√7 - √2)(√7 + √2) = 7 - 2 = 5</span></p>
+                    <p>Penyebut yang awalnya irasional menjadi bilangan rasional (5).</p>
+                </div>
+            </div>
+            
+            <div class="example">
+                <h4>Contoh 5:</h4>
+                <p>Rasionalkan penyebut dari <span class="math"><span class="frac"><span>√3</span><span>√5 + √2</span></span></span></p>
+                <p><strong>Penyelesaian:</strong></p>
+                <p class="math"><span class="frac"><span>√3</span><span>√5 + √2</span></span> × <span class="frac"><span>√5 - √2</span><span>√5 - √2</span></span> = <span class="frac"><span>√3(√5 - √2)</span><span>(√5)² - (√2)²</span></span> = <span class="frac"><span>√3(√5 - √2)</span><span>5 - 2</span></span> = <span class="frac"><span>√3(√5 - √2)</span><span>3</span></span></p>
+                
+                <div class="explanation">
+                    <h5>Penjelasan Detail:</h5>
+                    <p>Sama seperti contoh sebelumnya, untuk penyebut <span class="math">√a + √b</span>, kita kalikan dengan bentuk sekawan <span class="math">√a - √b</span>.</p>
+                    <p>Perhitungan penyebut:</p>
+                    <p class="math">(√5 + √2)(√5 - √2) = 5 - 2 = 3</span></p>
+                    <p>Sehingga penyebut berubah dari <span class="math">√5 + √2</span> (irasional) menjadi <span class="math">3</span> (rasional).</p>
+                </div>
+            </div>
+            
+            <div class="example">
+                <h4>Contoh 6:</h4>
+                <p>Rasionalkan penyebut dari <span class="math"><span class="frac"><span>√2 + 1</span><span>√3 - 1</span></span></span></p>
+                <p><strong>Penyelesaian:</strong></p>
+                <p class="math"><span class="frac"><span>√2 + 1</span><span>√3 - 1</span></span> × <span class="frac"><span>√3 + 1</span><span>√3 + 1</span></span> = <span class="frac"><span>(√2 + 1)(√3 + 1)</span><span>(√3)² - 1²</span></span> = <span class="frac"><span>(√2 + 1)(√3 + 1)</span><span>3 - 1</span></span> = <span class="frac"><span>(√2 + 1)(√3 + 1)</span><span>2</span></span></p>
+                <p>Kembangkan pembilang:</p>
+                <p class="math">= <span class="frac"><span>√2×√3 + √2×1 + 1×√3 + 1×1</span><span>2</span></span> = <span class="frac"><span>√6 + √2 + √3 + 1</span><span>2</span></span></p>
+                
+                <div class="explanation">
+                    <h5>Penjelasan Detail:</h5>
+                    <p>Untuk penyebut <span class="math">√a - b</span>, bentuk sekawannya adalah <span class="math">√a + b</span>.</p>
+                    <p>Perhitungan penyebut:</p>
+                    <p class="math">(√3 - 1)(√3 + 1) = (√3)² - 1² = 3 - 1 = 2</span></p>
+                    <p>Penyebut berubah dari <span class="math">√3 - 1</span> (irasional) menjadi <span class="math">2</span> (rasional).</p>
+                    <p>Untuk pembilang, kita kalikan dua binomial menggunakan sifat distributif:</p>
+                    <p class="math">(√2 + 1)(√3 + 1) = √2×√3 + √2×1 + 1×√3 + 1×1 = √6 + √2 + √3 + 1</span></p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Penggunaan Konsep Section -->
+        <section id="penggunaan" class="content-section">
+            <h2>Penggunaan Konsep dalam Kehidupan Sehari-hari</h2>
+            
+            <h3>Penerapan Merasionalkan Penyebut</h3>
+            <p>Konsep mersasionalkan penyebut sering digunakan dalam berbagai bidang seperti teknik, fisika, dan ekonomi. Berikut beberapa contoh penerapannya:</p>
+            
+            <div class="example">
+                <h4>Contoh 1: Perhitungan Keuangan</h4>
+                <p>Seorang investor menghitung nilai investasi yang tumbuh dengan rumus <span class="math">V = <span class="frac"><span>P</span><span>1 + √r</span></span></span> dimana <span class="math">P</span> adalah pokok investasi dan <span class="math">r</span> adalah tingkat pertumbuhan. Untuk menyederhanakan perhitungan, penyebut perlu dirasionalkan.</p>
+            </div>
+            
+            <div class="example">
+                <h4>Contoh 2: Teknik Sipil</h4>
+                <p>Dalam perhitungan kekuatan material, rumus tegangan bisa melibatkan bentuk akar. Merasionalkan penyebut memudahkan perhitungan dan interpretasi hasil.</p>
+            </div>
+            
+            <div class="example">
+                <h4>Contoh 3: Fisika</h4>
+                <p>Dalam perhitungan gelombang dan getaran, rumus kecepatan gelombang sering melibatkan bentuk akar. Merasionalkan bentuk ini membantu dalam analisis lebih lanjut.</p>
+            </div>
+            
+            <h3>Contoh Soal Terapan</h3>
+            <p>Sebuah persegi panjang memiliki panjang <span class="math">(√5 + 1)</span> cm dan lebar <span class="math">√5</span> cm. Hitung luas persegi panjang tersebut dan rasionalisasikan hasilnya jika diperlukan.</p>
+            
+            <p><strong>Penyelesaian:</strong></p>
+            <p class="math">Luas = panjang × lebar = (√5 + 1) × √5 = √5 × √5 + 1 × √5 = 5 + √5</p>
+            <p>Jadi luas persegi panjang adalah <span class="math">(5 + √5)</span> cm²</p>
+        </section>
+        
+        <!-- Latihan Soal Section -->
+        <section id="latihan" class="content-section">
+            <h2>Latihan Soal</h2>
+            
+            <div class="question">
+                <h4>1. Rasionalkan penyebut dari <span class="math"><span class="frac"><span>4</span><span>√3</span></span></span></h4>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> a) <span class="math"><span class="frac"><span>4√3</span><span>3</span></span></span></label>
+                    <label><input type="radio" name="q1" value="b"> b) <span class="math">4√3</span></label>
+                    <label><input type="radio" name="q1" value="c"> c) <span class="math"><span class="frac"><span>4</span><span>3</span></span></span></label>
+                    <label><input type="radio" name="q1" value="d"> d) <span class="math"><span class="frac"><span>√3</span><span>4</span></span></span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>2. Bentuk rasional dari <span class="math"><span class="frac"><span>2</span><span>√5 - 1</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> a) <span class="math"><span class="frac"><span>√5 + 1</span><span>2</span></span></span></label>
+                    <label><input type="radio" name="q2" value="b"> b) <span class="math"><span class="frac"><span>2(√5 + 1)</span><span>4</span></span></span></label>
+                    <label><input type="radio" name="q2" value="c"> c) <span class="math"><span class="frac"><span>√5 - 1</span><span>2</span></span></span></label>
+                    <label><input type="radio" name="q2" value="d"> d) <span class="math"><span class="frac"><span>2(√5 - 1)</span><span>4</span></span></span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>3. Hasil dari <span class="math"><span class="frac"><span>√2</span><span>√3 + √2</span></span></span> setelah dirasionalkan adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"> a) <span class="math">√6 - 2</span></label>
+                    <label><input type="radio" name="q3" value="b"> b) <span class="math">√6 + 2</span></label>
+                    <label><input type="radio" name="q3" value="c"> c) <span class="math">√6 - 1</span></label>
+                    <label><input type="radio" name="q3" value="d"> d) <span class="math">√6 + 1</span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>4. Rasionalkan <span class="math"><span class="frac"><span>3</span><span>2√5</span></span></span></h4>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="a"> a) <span class="math"><span class="frac"><span>3√5</span><span>10</span></span></span></label>
+                    <label><input type="radio" name="q4" value="b"> b) <span class="math"><span class="frac"><span>3√5</span><span>5</span></span></span></label>
+                    <label><input type="radio" name="q4" value="c"> c) <span class="math"><span class="frac"><span>6√5</span><span>5</span></span></span></label>
+                    <label><input type="radio" name="q4" value="d"> d) <span class="math"><span class="frac"><span>3√5</span><span>2</span></span></span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>5. Bentuk sederhana dari <span class="math"><span class="frac"><span>√3 - 1</span><span>√3 + 1</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="a"> a) <span class="math">2 - √3</span></label>
+                    <label><input type="radio" name="q5" value="b"> b) <span class="math">√3 - 2</span></label>
+                    <label><input type="radio" name="q5" value="c"> c) <span class="math">2 + √3</span></label>
+                    <label><input type="radio" name="q5" value="d"> d) <span class="math">√3 + 2</span></label>
+                </div>
+            </div>
+            
+            <button onclick="showPasswordPrompt('latihan')">Lihat Kunci Jawaban</button>
+            <div id="latihan-password" class="password-container" style="display: none;">
+                <input type="password" id="latihan-password-input" class="password-input" placeholder="Masukkan password">
+                <button onclick="checkPassword('latihan', 'MATH2023')">Buka Kunci Jawaban</button>
+            </div>
+            <div id="latihan-answers" class="answer-key">
+                <p><strong>Kunci Jawaban:</strong></p>
+                <p>1. a) <span class="math"><span class="frac"><span>4√3</span><span>3</span></span></span></p>
+                <p>2. a) <span class="math"><span class="frac"><span>√5 + 1</span><span>2</span></span></span></p>
+                <p>3. a) <span class="math">√6 - 2</span></p>
+                <p>4. a) <span class="math"><span class="frac"><span>3√5</span><span>10</span></span></span></p>
+                <p>5. a) <span class="math">2 - √3</span></p>
+            </div>
+        </section>
+        
+        <!-- Tugas Mandiri Section -->
+        <section id="tugas" class="content-section">
+            <h2>Tugas Mandiri</h2>
+            
+            <h3>Soal Pilihan Ganda</h3>
+            
+            <div class="question">
+                <h4>1. Bentuk rasional dari <span class="math"><span class="frac"><span>5</span><span>√7</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="t1" value="a"> a) <span class="math"><span class="frac"><span>5√7</span><span>7</span></span></span></label>
+                    <label><input type="radio" name="t1" value="b"> b) <span class="math">5√7</span></label>
+                    <label><input type="radio" name="t1" value="c"> c) <span class="math"><span class="frac"><span>√7</span><span>5</span></span></span></label>
+                    <label><input type="radio" name="t1" value="d"> d) <span class="math"><span class="frac"><span>5</span><span>7</span></span></span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>2. Hasil dari <span class="math"><span class="frac"><span>√3</span><span>√5 - √2</span></span></span> setelah dirasionalkan adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="t2" value="a"> a) <span class="math"><span class="frac"><span>√15 + √6</span><span>3</span></span></span></label>
+                    <label><input type="radio" name="t2" value="b"> b) <span class="math"><span class="frac"><span>√15 - √6</span><span>3</span></span></span></label>
+                    <label><input type="radio" name="t2" value="c"> c) <span class="math">√15 + √6</span></label>
+                    <label><input type="radio" name="t2" value="d"> d) <span class="math">√15 - √6</span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>3. Bentuk rasional dari <span class="math"><span class="frac"><span>2</span><span>√6 + 2</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="t3" value="a"> a) <span class="math"><span class="frac"><span>√6 - 2</span><span>2</span></span></span></label>
+                    <label><input type="radio" name="t3" value="b"> b) <span class="math"><span class="frac"><span>√6 + 2</span><span>2</span></span></span></label>
+                    <label><input type="radio" name="t3" value="c"> c) <span class="math"><span class="frac"><span>2(√6 - 2)</span><span>2</span></span></span></label>
+                    <label><input type="radio" name="t3" value="d"> d) <span class="math"><span class="frac"><span>2(√6 + 2)</span><span>2</span></span></span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>4. Rasionalkan <span class="math"><span class="frac"><span>√2</span><span>3√5</span></span></span></h4>
+                <div class="options">
+                    <label><input type="radio" name="t4" value="a"> a) <span class="math"><span class="frac"><span>√10</span><span>15</span></span></span></label>
+                    <label><input type="radio" name="t4" value="b"> b) <span class="math"><span class="frac"><span>√10</span><span>5</span></span></span></label>
+                    <label><input type="radio" name="t4" value="c"> c) <span class="math"><span class="frac"><span>2√10</span><span>15</span></span></span></label>
+                    <label><input type="radio" name="t4" value="d"> d) <span class="math"><span class="frac"><span>√10</span><span>3</span></span></span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>5. Bentuk sederhana dari <span class="math"><span class="frac"><span>√5 + 2</span><span>√5 - 2</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="t5" value="a"> a) <span class="math">9 + 4√5</span></label>
+                    <label><input type="radio" name="t5" value="b"> b) <span class="math">9 - 4√5</span></label>
+                    <label><input type="radio" name="t5" value="c"> c) <span class="math">5 + 4√5</span></label>
+                    <label><input type="radio" name="t5" value="d"> d) <span class="math">5 - 4√5</span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>6. Hasil dari <span class="math"><span class="frac"><span>1</span><span>√3 - √2</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="t6" value="a"> a) <span class="math">√3 + √2</span></label>
+                    <label><input type="radio" name="t6" value="b"> b) <span class="math">√3 - √2</span></label>
+                    <label><input type="radio" name="t6" value="c"> c) <span class="math"><span class="frac"><span>1</span><span>√3 + √2</span></span></span></label>
+                    <label><input type="radio" name="t6" value="d"> d) <span class="math"><span class="frac"><span>1</span><span>√3 - √2</span></span></span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>7. Bentuk rasional dari <span class="math"><span class="frac"><span>√6</span><span>√3 + √2</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="t7" value="a"> a) <span class="math">3√2 - 2√3</span></label>
+                    <label><input type="radio" name="t7" value="b"> b) <span class="math">3√2 + 2√3</span></label>
+                    <label><input type="radio" name="t7" value="c"> c) <span class="math">√2 - √3</span></label>
+                    <label><input type="radio" name="t7" value="d"> d) <span class="math">√2 + √3</span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>8. Rasionalkan <span class="math"><span class="frac"><span>√7 - 1</span><span>√7 + 1</span></span></span></h4>
+                <div class="options">
+                    <label><input type="radio" name="t8" value="a"> a) <span class="math">4 - √7</span></label>
+                    <label><input type="radio" name="t8" value="b"> b) <span class="math">4 + √7</span></label>
+                    <label><input type="radio" name="t8" value="c"> c) <span class="math">3 - √7</span></label>
+                    <label><input type="radio" name="t8" value="d"> d) <span class="math">3 + √7</span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>9. Bentuk rasional dari <span class="math"><span class="frac"><span>3</span><span>2√6 - 3√2</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="t9" value="a"> a) <span class="math"><span class="frac"><span>2√6 + 3√2</span><span>2</span></span></span></label>
+                    <label><input type="radio" name="t9" value="b"> b) <span class="math"><span class="frac"><span>2√6 - 3√2</span><span>2</span></span></span></label>
+                    <label><input type="radio" name="t9" value="c"> c) <span class="math"><span class="frac"><span>2√6 + 3√2</span><span>6</span></span></span></label>
+                    <label><input type="radio" name="t9" value="d"> d) <span class="math"><span class="frac"><span>2√6 - 3√2</span><span>6</span></span></span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>10. Hasil dari <span class="math"><span class="frac"><span>√2 + √3</span><span>√6 - 2</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="t10" value="a"> a) <span class="math"><span class="frac"><span>√12 + 2√3 + √18 + 2√2</span><span>2</span></span></span></label>
+                    <label><input type="radio" name="t10" value="b"> b) <span class="math"><span class="frac"><span>√12 + 2√3 - √18 - 2√2</span><span>2</span></span></span></label>
+                    <label><input type="radio" name="t10" value="c"> c) <span class="math"><span class="frac"><span>√12 - 2√3 + √18 - 2√2</span><span>2</span></span></span></label>
+                    <label><input type="radio" name="t10" value="d"> d) <span class="math"><span class="frac"><span>√12 - 2√3 - √18 - 2√2</span><span>2</span></span></span></label>
+                </div>
+            </div>
+            
+            <h3>Soal Uraian</h3>
+            
+            <div class="question">
+                <h4>1. Jelaskan perbedaan antara bilangan rasional dan bilangan irasional. Berikan masing-masing 3 contoh!</h4>
+                <textarea rows="5" style="width: 100%; padding: 10px; margin-top: 10px;" placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+            
+            <div class="question">
+                <h4>2. Sebuah segitiga siku-siku memiliki sisi miring <span class="math">(√8 + 2)</span> cm dan salah satu sisi siku-sikunya <span class="math">√8</span> cm. Hitung panjang sisi siku-siku yang lain dan rasionalisasikan hasilnya!</h4>
+                <textarea rows="5" style="width: 100%; padding: 10px; margin-top: 10px;" placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+            
+            <button onclick="showPasswordPrompt('tugas')">Lihat Kunci Jawaban</button>
+            <div id="tugas-password" class="password-container" style="display: none;">
+                <input type="password" id="tugas-password-input" class="password-input" placeholder="Masukkan password">
+                <button onclick="checkPassword('tugas', 'HOMEWORK2023')">Buka Kunci Jawaban</button>
+            </div>
+            <div id="tugas-answers" class="answer-key">
+                <p><strong>Kunci Jawaban Pilihan Ganda:</strong></p>
+                <p>1. a) <span class="math"><span class="frac"><span>5√7</span><span>7</span></span></span></p>
+                <p>2. b) <span class="math"><span class="frac"><span>√15 - √6</span><span>3</span></span></span></p>
+                <p>3. c) <span class="math"><span class="frac"><span>2(√6 - 2)</span><span>2</span></span></span></p>
+                <p>4. d) <span class="math"><span class="frac"><span>√10</span><span>3</span></span></span></p>
+                <p>5. a) <span class="math">9 + 4√5</span></p>
+                <p>6. b) <span class="math">√3 - √2</span></p>
+                <p>7. d) <span class="math">√2 + √3</span></p>
+                <p>8. c) <span class="math">3 - √7</span></p>
+                <p>9. a) <span class="math"><span class="frac"><span>2√6 + 3√2</span><span>2</span></span></span></p>
+                <p>10. b) <span class="math"><span class="frac"><span>√12 + 2√3 - √18 - 2√2</span><span>2</span></span></span></p>
+                
+                <p><strong>Kunci Jawaban Uraian:</strong></p>
+                <p>1. Bilangan rasional adalah bilangan yang dapat dinyatakan dalam bentuk <span class="math"><span class="frac"><span>a</span><span>b</span></span></span> dengan <span class="math">a</span> dan <span class="math">b</span> bilangan bulat dan <span class="math">b ≠ 0</span>. Contoh: <span class="math"><span class="frac"><span>1</span><span>2</span></span>, 3, -<span class="frac"><span>5</span><span>4</span></span></span>. Bilangan irasional adalah bilangan yang tidak dapat dinyatakan dalam bentuk <span class="math"><span class="frac"><span>a</span><span>b</span></span></span>. Contoh: <span class="math">√2, π, e</span>.</p>
+                <p>2. Gunakan teorema Pythagoras: <span class="math">c² = a² + b²</span>. Dengan <span class="math">c = √8 + 2</span> dan <span class="math">a = √8</span>, maka <span class="math">b² = (√8 + 2)² - (√8)² = 8 + 4√8 + 4 - 8 = 4 + 4√8 = 4(1 + √8)</span>. Maka <span class="math">b = 2√(1 + √8)</span>. Untuk merasionalkan, kalikan dengan sekawan.</p>
+            </div>
+        </section>
+        
+        <!-- Asesmen Formatif Section -->
+        <section id="asesmen" class="content-section">
+            <h2>Asesmen Formatif</h2>
+            
+            <h3>Soal Pilihan Ganda</h3>
+            
+            <div class="question">
+                <h4>1. Bentuk rasional dari <span class="math"><span class="frac"><span>7</span><span>√11</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="a1" value="a"> a) <span class="math"><span class="frac"><span>7√11</span><span>11</span></span></span></label>
+                    <label><input type="radio" name="a1" value="b"> b) <span class="math">7√11</span></label>
+                    <label><input type="radio" name="a1" value="c"> c) <span class="math"><span class="frac"><span>√11</span><span>7</span></span></span></label>
+                    <label><input type="radio" name="a1" value="d"> d) <span class="math"><span class="frac"><span>7</span><span>11</span></span></span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>2. Hasil dari <span class="math"><span class="frac"><span>√5</span><span>√7 - √3</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="a2" value="a"> a) <span class="math"><span class="frac"><span>√35 + √15</span><span>4</span></span></span></label>
+                    <label><input type="radio" name="a2" value="b"> b) <span class="math"><span class="frac"><span>√35 - √15</span><span>4</span></span></span></label>
+                    <label><input type="radio" name="a2" value="c"> c) <span class="math">√35 + √15</span></label>
+                    <label><input type="radio" name="a2" value="d"> d) <span class="math">√35 - √15</span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>3. Bentuk rasional dari <span class="math"><span class="frac"><span>3</span><span>√10 + 1</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="a3" value="a"> a) <span class="math"><span class="frac"><span>3(√10 - 1)</span><span>9</span></span></span></label>
+                    <label><input type="radio" name="a3" value="b"> b) <span class="math"><span class="frac"><span>3(√10 + 1)</span><span>9</span></span></span></label>
+                    <label><input type="radio" name="a3" value="c"> c) <span class="math"><span class="frac"><span>3(√10 - 1)</span><span>11</span></span></span></label>
+                    <label><input type="radio" name="a3" value="d"> d) <span class="math"><span class="frac"><span>3(√10 + 1)</span><span>11</span></span></span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>4. Rasionalkan <span class="math"><span class="frac"><span>√3</span><span>4√7</span></span></span></h4>
+                <div class="options">
+                    <label><input type="radio" name="a4" value="a"> a) <span class="math"><span class="frac"><span>√21</span><span>28</span></span></span></label>
+                    <label><input type="radio" name="a4" value="b"> b) <span class="math"><span class="frac"><span>√21</span><span>7</span></span></span></label>
+                    <label><input type="radio" name="a4" value="c"> c) <span class="math"><span class="frac"><span>3√21</span><span>28</span></span></span></label>
+                    <label><input type="radio" name="a4" value="d"> d) <span class="math"><span class="frac"><span>√21</span><span>4</span></span></span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>5. Bentuk sederhana dari <span class="math"><span class="frac"><span>√6 + 3</span><span>√6 - 3</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="a5" value="a"> a) <span class="math">-5 - 2√6</span></label>
+                    <label><input type="radio" name="a5" value="b"> b) <span class="math">-5 + 2√6</span></label>
+                    <label><input type="radio" name="a5" value="c"> c) <span class="math">5 - 2√6</span></label>
+                    <label><input type="radio" name="a5" value="d"> d) <span class="math">5 + 2√6</span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>6. Hasil dari <span class="math"><span class="frac"><span>1</span><span>√5 - √3</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="a6" value="a"> a) <span class="math"><span class="frac"><span>√5 + √3</span><span>2</span></span></span></label>
+                    <label><input type="radio" name="a6" value="b"> b) <span class="math"><span class="frac"><span>√5 - √3</span><span>2</span></span></span></label>
+                    <label><input type="radio" name="a6" value="c"> c) <span class="math">√5 + √3</span></label>
+                    <label><input type="radio" name="a6" value="d"> d) <span class="math">√5 - √3</span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>7. Bentuk rasional dari <span class="math"><span class="frac"><span>√10</span><span>√5 + √2</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="a7" value="a"> a) <span class="math"><span class="frac"><span>5√2 - 2√5</span><span>3</span></span></span></label>
+                    <label><input type="radio" name="a7" value="b"> b) <span class="math"><span class="frac"><span>5√2 + 2√5</span><span>3</span></span></span></label>
+                    <label><input type="radio" name="a7" value="c"> c) <span class="math">√2 - √5</span></label>
+                    <label><input type="radio" name="a7" value="d"> d) <span class="math">√2 + √5</span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>8. Rasionalkan <span class="math"><span class="frac"><span>√11 - 2</span><span>√11 + 2</span></span></span></h4>
+                <div class="options">
+                    <label><input type="radio" name="a8" value="a"> a) <span class="math"><span class="frac"><span>15 - 4√11</span><span>7</span></span></span></label>
+                    <label><input type="radio" name="a8" value="b"> b) <span class="math"><span class="frac"><span>15 + 4√11</span><span>7</span></span></span></label>
+                    <label><input type="radio" name="a8" value="c"> c) <span class="math"><span class="frac"><span>7 - 4√11</span><span>15</span></span></span></label>
+                    <label><input type="radio" name="a8" value="d"> d) <span class="math"><span class="frac"><span>7 + 4√11</span><span>15</span></span></span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>9. Bentuk rasional dari <span class="math"><span class="frac"><span>4</span><span>3√6 - 2√3</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="a9" value="a"> a) <span class="math"><span class="frac"><span>3√6 + 2√3</span><span>12</span></span></span></label>
+                    <label><input type="radio" name="a9" value="b"> b) <span class="math"><span class="frac"><span>3√6 - 2√3</span><span>12</span></span></span></label>
+                    <label><input type="radio" name="a9" value="c"> c) <span class="math"><span class="frac"><span>3√6 + 2√3</span><span>6</span></span></span></label>
+                    <label><input type="radio" name="a9" value="d"> d) <span class="math"><span class="frac"><span>3√6 - 2√3</span><span>6</span></span></span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>10. Hasil dari <span class="math"><span class="frac"><span>√3 + √5</span><span>√15 - 3</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="a10" value="a"> a) <span class="math"><span class="frac"><span>√45 + 3√5 + √75 + 3√3</span><span>6</span></span></span></label>
+                    <label><input type="radio" name="a10" value="b"> b) <span class="math"><span class="frac"><span>√45 + 3√5 - √75 - 3√3</span><span>6</span></span></span></label>
+                    <label><input type="radio" name="a10" value="c"> c) <span class="math"><span class="frac"><span>√45 - 3√5 + √75 - 3√3</span><span>6</span></span></span></label>
+                    <label><input type="radio" name="a10" value="d"> d) <span class="math"><span class="frac"><span>√45 - 3√5 - √75 - 3√3</span><span>6</span></span></span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>11. Nilai dari <span class="math"><span class="frac"><span>1</span><span>√2 + 1</span></span> + <span class="frac"><span>1</span><span>√2 - 1</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="a11" value="a"> a) <span class="math">2√2</span></label>
+                    <label><input type="radio" name="a11" value="b"> b) <span class="math">√2</span></label>
+                    <label><input type="radio" name="a11" value="c"> c) <span class="math">2</span></label>
+                    <label><input type="radio" name="a11" value="d"> d) <span class="math">1</span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>12. Bentuk sederhana dari <span class="math"><span class="frac"><span>√7 - √3</span><span>√7 + √3</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="a12" value="a"> a) <span class="math"><span class="frac"><span>5 - √21</span><span>2</span></span></span></label>
+                    <label><input type="radio" name="a12" value="b"> b) <span class="math"><span class="frac"><span>5 + √21</span><span>2</span></span></span></label>
+                    <label><input type="radio" name="a12" value="c"> c) <span class="math"><span class="frac"><span>2 - √21</span><span>5</span></span></span></label>
+                    <label><input type="radio" name="a12" value="d"> d) <span class="math"><span class="frac"><span>2 + √21</span><span>5</span></span></span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>13. Hasil dari <span class="math"><span class="frac"><span>√5</span><span>√3 - 1</span></span> - <span class="frac"><span>√5</span><span>√3 + 1</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="a13" value="a"> a) <span class="math">√15</span></label>
+                    <label><input type="radio" name="a13" value="b"> b) <span class="math">√5</span></label>
+                    <label><input type="radio" name="a13" value="c"> c) <span class="math">√3</span></label>
+                    <label><input type="radio" name="a13" value="d"> d) <span class="math">1</span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>14. Rasionalkan <span class="math"><span class="frac"><span>√6 + √2</span><span>√6 - √2</span></span></span></h4>
+                <div class="options">
+                    <label><input type="radio" name="a14" value="a"> a) <span class="math">2 + √3</span></label>
+                    <label><input type="radio" name="a14" value="b"> b) <span class="math">2 - √3</span></label>
+                    <label><input type="radio" name="a14" value="c"> c) <span class="math">√3 + 2</span></label>
+                    <label><input type="radio" name="a14" value="d"> d) <span class="math">√3 - 2</span></label>
+                </div>
+            </div>
+            
+            <div class="question">
+                <h4>15. Bentuk rasional dari <span class="math"><span class="frac"><span>2√3</span><span>√5 - √2</span></span> + <span class="frac"><span>√3</span><span>√5 + √2</span></span></span> adalah...</h4>
+                <div class="options">
+                    <label><input type="radio" name="a15" value="a"> a) <span class="math"><span class="frac"><span>3√15 + 3√6</span><span>3</span></span></span></label>
+                    <label><input type="radio" name="a15" value="b"> b) <span class="math"><span class="frac"><span>3√15 - 3√6</span><span>3</span></span></span></label>
+                    <label><input type="radio" name="a15" value="c"> c) <span class="math">√15 + √6</span></label>
+                    <label><input type="radio" name="a15" value="d"> d) <span class="math">√15 - √6</span></label>
+                </div>
+            </div>
+            
+            <h3>Soal Uraian</h3>
+            
+            <div class="question">
+                <h4>1. Jelaskan langkah-langkah untuk merasionalkan penyebut bentuk <span class="math"><span class="frac"><span>a</span><span>√b + √c</span></span></span>!</h4>
+                <textarea rows="5" style="width: 100%; padding: 10px; margin-top: 10px;" placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+            
+            <div class="question">
+                <h4>2. Sebuah persegi panjang memiliki panjang <span class="math">(√12 + 3)</span> cm dan lebar <span class="math">√12</span> cm. Hitung luas persegi panjang tersebut dan rasionalisasikan hasilnya!</h4>
+                <textarea rows="5" style="width: 100%; padding: 10px; margin-top: 10px;" placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+            
+            <div class="question">
+                <h4>3. Diketahui <span class="math">x = <span class="frac"><span>1</span><span>√3 + √2</span></span></span> dan <span class="math">y = <span class="frac"><span>1</span><span>√3 - √2</span></span></span>. Hitung nilai <span class="math">x² + y²</span>!</h4>
+                <textarea rows="5" style="width: 100%; padding: 10px; margin-top: 10px;" placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+            
+            <div class="question">
+                <h4>4. Sederhanakan bentuk <span class="math"><span class="frac"><span>√5 + 1</span><span>√5 - 1</span></span> + <span class="frac"><span>√5 - 1</span><span>√5 + 1</span></span></span>!</h4>
+                <textarea rows="5" style="width: 100%; padding: 10px; margin-top: 10px;" placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+            
+            <div class="question">
+                <h4>5. Sebuah segitiga sama kaki memiliki panjang sisi miring <span class="math">(√18 + 3)</span> cm dan panjang sisi alas <span class="math">√18</span> cm. Hitung tinggi segitiga tersebut dan rasionalisasikan hasilnya!</h4>
+                <textarea rows="5" style="width: 100%; padding: 10px; margin-top: 10px;" placeholder="Tulis jawaban Anda di sini..."></textarea>
+            </div>
+            
+            <button onclick="showPasswordPrompt('asesmen')">Lihat Kunci Jawaban</button>
+            <div id="asesmen-password" class="password-container" style="display: none;">
+                <input type="password" id="asesmen-password-input" class="password-input" placeholder="Masukkan password">
+                <button onclick="checkPassword('asesmen', 'TEST2023')">Buka Kunci Jawaban</button>
+            </div>
+            <div id="asesmen-answers" class="answer-key">
+                <p><strong>Kunci Jawaban Pilihan Ganda:</strong></p>
+                <p>1. a) <span class="math"><span class="frac"><span>7√11</span><span>11</span></span></span></p>
+                <p>2. a) <span class="math"><span class="frac"><span>√35 + √15</span><span>4</span></span></span></p>
+                <p>3. a) <span class="math"><span class="frac"><span>3(√10 - 1)</span><span>9</span></span></span></p>
+                <p>4. a) <span class="math"><span class="frac"><span>√21</span><span>28</span></span></span></p>
+                <p>5. a) <span class="math">-5 - 2√6</span></p>
+                <p>6. a) <span class="math"><span class="frac"><span>√5 + √3</span><span>2</span></span></span></p>
+                <p>7. a) <span class="math"><span class="frac"><span>5√2 - 2√5</span><span>3</span></span></span></p>
+                <p>8. a) <span class="math"><span class="frac"><span>15 - 4√11</span><span>7</span></span></span></p>
+                <p>9. a) <span class="math"><span class="frac"><span>3√6 + 2√3</span><span>12</span></span></span></p>
+                <p>10. a) <span class="math"><span class="frac"><span>√45 + 3√5 + √75 + 3√3</span><span>6</span></span></span></p>
+                <p>11. a) <span class="math">2√2</span></p>
+                <p>12. a) <span class="math"><span class="frac"><span>5 - √21</span><span>2</span></span></span></p>
+                <p>13. a) <span class="math">√15</span></p>
+                <p>14. a) <span class="math">2 + √3</span></p>
+                <p>15. a) <span class="math"><span class="frac"><span>3√15 + 3√6</span><span>3</span></span></span></p>
+                
+                <p><strong>Kunci Jawaban Uraian:</strong></p>
+                <p>1. Langkah-langkah merasionalkan penyebut bentuk <span class="math"><span class="frac"><span>a</span><span>√b + √c</span></span></span>: Kalikan pembilang dan penyebut dengan sekawan dari penyebut yaitu <span class="math">(√b - √c)</span>. Gunakan rumus <span class="math">(x+y)(x-y) = x² - y²</span> untuk menyederhanakan penyebut.</p>
+                <p>2. Luas = panjang × lebar = <span class="math">(√12 + 3) × √12 = √12 × √12 + 3 × √12 = 12 + 3√12 = 12 + 3×2√3 = 12 + 6√3</span>. Hasil sudah rasional.</p>
+                <p>3. Pertama rasionalisasi x dan y: <span class="math">x = <span class="frac"><span>√3 - √2</span><span>(√3)² - (√2)²</span></span> = <span class="frac"><span>√3 - √2</span><span>3 - 2</span></span> = √3 - √2</span> dan <span class="math">y = <span class="frac"><span>√3 + √2</span><span>3 - 2</span></span> = √3 + √2</span>. Maka <span class="math">x² + y² = (√3 - √2)² + (√3 + √2)² = (3 - 2√6 + 2) + (3 + 2√6 + 2) = 5 - 2√6 + 5 + 2√6 = 10</span>.</p>
+                <p>4. Sederhanakan masing-masing pecahan dengan merasionalkan penyebut, lalu jumlahkan hasilnya.</p>
+                <p>5. Gunakan teorema Pythagoras: <span class="math">t² = (√18 + 3)² - (<span class="frac"><span>√18</span><span>2</span></span>)²</span>. Hitung dan sederhanakan hasilnya.</p>
+            </div>
+        </section>
+        
+        <footer>
+            <p>© 2023 Matematika Kelas 8 - Mersasionalkan Penyebut | Dibuat untuk Pembelajaran Matematika SMP</p>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Hide all content sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show the target section
+                const target = this.getAttribute('data-target');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+        
+        // Function to show password prompt
+        function showPasswordPrompt(section) {
+            const passwordContainer = document.getElementById(section + '-password');
+            if (passwordContainer.style.display === 'block') {
+                passwordContainer.style.display = 'none';
+            } else {
+                passwordContainer.style.display = 'block';
+            }
+        }
+        
+        // Function to check password
+        function checkPassword(section, correctPassword) {
+            const passwordInput = document.getElementById(section + '-password-input');
+            const password = passwordInput.value;
+            const answerKey = document.getElementById(section + '-answers');
+            
+            if (password === correctPassword) {
+                answerKey.style.display = 'block';
+                document.getElementById(section + '-password').style.display = 'none';
+                passwordInput.value = '';
+            } else {
+                alert('Password salah! Silakan coba lagi.');
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        }
+    </script>
+</body>
+</html>
